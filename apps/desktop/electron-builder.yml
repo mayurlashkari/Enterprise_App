@@ -1,0 +1,14 @@
+appId: com.company.enterpriseapp
+productName: Enterprise App
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - index.html
+win:
+  target: nsis
+mac:
+  target: dmg
+linux:
+  target: AppImage

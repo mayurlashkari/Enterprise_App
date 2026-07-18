@@ -1,0 +1,10 @@
+{
+  "extends": "@company/tsconfig/react-library.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "outDir": "dist",
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "release"]
+}
