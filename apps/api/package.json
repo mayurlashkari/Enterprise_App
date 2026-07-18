@@ -36,6 +36,7 @@
     "typeorm": "^0.3.20"
   },
   "devDependencies": {
+    "@company/tsconfig": "workspace:*",
     "@nestjs/cli": "^10.4.2",
     "@nestjs/schematics": "^10.1.2",
     "@nestjs/testing": "^10.3.10",
