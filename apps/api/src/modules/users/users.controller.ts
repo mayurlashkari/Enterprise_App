@@ -1,5 +1,17 @@
 import type { ApiResponse, User } from "@company/types";
-import { Controller, Get, NotFoundException, Param } from "@nestjs/common";
+import { createUserSchema, type CreateUserInput } from "@company/validation";
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  NotFoundException,
+  Param,
+  Post,
+  UsePipes,
+} from "@nestjs/common";
+
+import { ZodValidationPipe } from "../../common/zod-validation.pipe";
 
 import { UsersService } from "./users.service";
 
@@ -8,14 +20,23 @@ export class UsersController {
   constructor(private readonly users: UsersService) {}
 
   @Get()
-  findAll(): ApiResponse<User[]> {
-    return { data: this.users.findAll() };
+  async findAll(): Promise<ApiResponse<User[]>> {
+    const data = await this.users.findAll();
+    return { data, meta: { total: data.length } };
   }
 
   @Get(":id")
-  findOne(@Param("id") id: string): ApiResponse<User> {
-    const user = this.users.findById(id);
+  async findOne(@Param("id") id: string): Promise<ApiResponse<User>> {
+    const user = await this.users.findById(id);
     if (!user) throw new NotFoundException(`User ${id} not found`);
     return { data: user };
+  }
+
+  @Post()
+  @HttpCode(201)
+  @UsePipes(new ZodValidationPipe(createUserSchema))
+  async create(@Body() input: CreateUserInput): Promise<ApiResponse<User>> {
+    const data = await this.users.create(input);
+    return { data };
   }
 }

@@ -1,24 +1,31 @@
+import type { CreateUserInput } from "@company/validation";
 import type { User } from "@company/types";
 import { Injectable } from "@nestjs/common";
+import { InjectRepository } from "@nestjs/typeorm";
+import { Repository } from "typeorm";
+
+import { UserEntity } from "../../database/entities/user.entity";
 
 @Injectable()
 export class UsersService {
-  // Replace with a TypeORM repository once the database is wired up.
-  private readonly users: User[] = [
-    {
-      id: "1",
-      email: "admin@company.com",
-      name: "Admin",
-      role: "admin",
-      createdAt: new Date(0).toISOString(),
-    },
-  ];
+  constructor(
+    @InjectRepository(UserEntity)
+    private readonly users: Repository<UserEntity>,
+  ) {}
 
-  findAll(): User[] {
-    return this.users;
+  async findAll(): Promise<User[]> {
+    const rows = await this.users.find({ order: { createdAt: "ASC" } });
+    return rows.map((u) => u.toDto());
   }
 
-  findById(id: string): User | undefined {
-    return this.users.find((u) => u.id === id);
+  async findById(id: string): Promise<User | null> {
+    const user = await this.users.findOne({ where: { id } });
+    return user ? user.toDto() : null;
+  }
+
+  async create(input: CreateUserInput): Promise<User> {
+    const entity = this.users.create(input);
+    const saved = await this.users.save(entity);
+    return saved.toDto();
   }
 }

@@ -1,0 +1,19 @@
+{
+  "//": "Self-contained project for ts-node (TypeORM CLI + seed). Does NOT extend the shared config, because ts-node resolves relative `extends` paths against the pnpm symlink location rather than the real file, which breaks the workspace tsconfig chain.",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "types": ["node"]
+  },
+  "ts-node": {
+    "transpileOnly": true
+  }
+}
