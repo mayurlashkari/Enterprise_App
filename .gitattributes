@@ -1,0 +1,17 @@
+# Normalize line endings: enforce LF in the repo, auto-convert on checkout.
+* text=auto eol=lf
+
+# Windows-native scripts keep CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary assets — never touch
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.keystore binary
+*.jar  binary
